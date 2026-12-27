@@ -115,7 +115,12 @@ class LuwyHubMemoryProvider(MemoryProvider):
 
 def register(ctx: SetupContext):
     """Pendaftaran provider ke runtime Hermes."""
-    # Ambil URL dari environment atau config jika tersedia
-    core_url = "http://127.0.0.1:30223" 
+    # Ambil URL dari environment LUWYHUB_CORE_URL
+    import os
+    core_url = os.environ.get("LUWYHUB_CORE_URL", "http://127.0.0.1:30223")
+    
+    if "LUWYHUB_CORE_URL" not in os.environ:
+        logger.warning("LUWYHUB_CORE_URL not found in environment, using default: http://127.0.0.1:30223")
+    
     provider = LuwyHubMemoryProvider(core_url)
     ctx.register_memory_provider(provider)
