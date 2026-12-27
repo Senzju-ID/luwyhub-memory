@@ -1,8 +1,0 @@
-{
-  "plugin_version": "1.0.0",
-  "name": "luwyhub-memory",
-  "version": "0.1.0",
-  "description": "Memory provider for LuwyHub",
-  "capabilities": ["memory"],
-  "entry_point": "provider:register"
-}
