@@ -1,6 +1,6 @@
 plugin_version: "1.0.0"
 name: "luwyhub-memory"
-version: "0.1.0"
+version: "0.2.0"
 description: "Memory provider for LuwyHub"
 capabilities:
   - "memory"
